@@ -10,7 +10,7 @@
 
 Bản phát lại 79,5 giây dùng giọng tổng hợp, gồm trả lời đúng, từ chối và thử ngắt lời bằng Silero VAD. Đây là bản dựng từ âm thanh CP5, chưa quay màn hình WebRTC trực tiếp. Xem [kết quả đo](../docs/EVALUATION.md).
 
-Video chưa được tải lên Google Drive.
+[Xem video demo CP5 trên Google Drive](https://drive.google.com/file/d/1z2vpaDEHNT7qZT4REF5k0Zdl9u7SOSCG/view?usp=sharing)
 
 ## Khai báo sử dụng AI
 
