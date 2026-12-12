@@ -44,11 +44,13 @@ def cmd_check(args: argparse.Namespace) -> int:
         failed = 0
         for provider in sorted(cfg.required_providers()):
             ok, detail = ping_provider(cfg, provider)
+            if provider == "openai" and cfg.api_key(provider).startswith("gsk_"):
+                provider = "Groq (chỉ LLM)"
             failed += not ok
             print(f"{'✓' if ok else '✗'} {provider}: {detail}")
         if failed:
             return 1
-    print("Chạy: voice-agent run")
+    print("Chạy: voice-agent chat" if cfg.tts_provider == "edge" else "Chạy: voice-agent run")
     return 0
 
 
@@ -77,7 +79,13 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
         ),
     }
-    url, headers = requests[provider]
+    if key.startswith("gsk_"):
+        if provider != "openai" or cfg.llm_base_url.rstrip("/") != "https://api.groq.com/openai/v1":
+            return False, "Key Groq yêu cầu endpoint Groq"
+        url = "https://api.groq.com/openai/v1/models"
+        headers = {"Authorization": f"Bearer {key}"}
+    else:
+        url, headers = requests[provider]
     try:
         status = httpx.get(url, headers=headers, timeout=15).status_code
     except httpx.HTTPError as exc:
@@ -120,7 +128,11 @@ def cmd_eval(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     """Chạy Pipecat runner. Runner cần ``bot()`` nằm trong module __main__."""
     try:
-        load_config().validate()
+        cfg = load_config()
+        cfg.validate()
+        if cfg.stt_provider == "openai" and cfg.api_key("openai").startswith("gsk_"):
+            print("Groq key không dùng được với OpenAI STT. Hãy chạy voice-agent chat.")
+            return 1
     except ConfigError as exc:
         print(f"✗ {exc}\nSửa .env rồi chạy lại (kiểm tra bằng: voice-agent check).")
         return 1
@@ -205,6 +217,11 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="Kiểm tra .env, API key, knowledge base")
     check.add_argument("--online", action="store_true", help="Gọi thử API để xác nhận key")
     check.set_defaults(func=cmd_check)
+
+    from .edge_chat import cmd_chat
+
+    chat = sub.add_parser("chat", help="Gõ câu hỏi và nghe Edge TTS trên Windows")
+    chat.set_defaults(func=cmd_chat)
 
     ask = sub.add_parser("ask", help="Thử tool search_knowledge bằng text (offline)")
     ask.add_argument("question", nargs="+")

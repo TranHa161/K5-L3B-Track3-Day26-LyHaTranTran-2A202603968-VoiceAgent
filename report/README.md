@@ -2,21 +2,18 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV: Lý Hà Trân Trân – 2A202603968
+- Lớp: L3B
+- Domain đã chọn: Hướng dẫn nộp bài Lab Day 26 – Voice Agent.
 
 ## Video demo
 
-Dài 1–2 phút, có đủ: một câu trả lời đúng, một câu ngoài phạm vi bị từ chối, một lần ngắt lời bot.
-Đặt quyền *Bất kỳ ai có đường liên kết đều xem được*.
+Bản phát lại 79,5 giây dùng giọng tổng hợp, gồm trả lời đúng, từ chối và thử ngắt lời bằng Silero VAD. Đây là bản dựng từ âm thanh CP5, chưa quay màn hình WebRTC trực tiếp. Xem [kết quả đo](../docs/EVALUATION.md).
 
-Link video: <dán link Google Drive vào đây>
+Video chưa được tải lên Google Drive.
 
 ## Khai báo sử dụng AI
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
-
-Không dùng AI thì ghi "Không sử dụng".
+| OpenAI Codex | Tích hợp Groq và Edge TTS, thêm chế độ gõ câu hỏi, kiểm thử 5 câu bằng bàn phím và giọng tổng hợp qua Groq Whisper và ghi nhận kết quả [CP1](../docs/CP1.md). CP2 gồm soạn FAQ theo quy định lab, cấu hình trợ lý An và đồng bộ câu hỏi kiểm thử. CP3 gồm mở rộng bộ đánh giá, chạy thử offline và phân tích lỗi tra cứu. CP4 gồm viết mã thử ba ngưỡng, chạy trên giọng tổng hợp và tổng hợp số đo trong ARCHITECTURE.md. CP5 gồm chạy bộ câu hỏi bằng giọng tổng hợp, phân tích transcript, biên soạn báo cáo và hỗ trợ tạo bản demo. |

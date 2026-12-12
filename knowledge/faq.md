@@ -1,34 +1,85 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Trợ lý nộp bài Lab Day 26
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn nội bộ gồm [hướng dẫn nộp bài](../SUBMISSION.md), [quy định](../RULES.md),
+[các checkpoint](../CHECKPOINTS.md) và [tiêu chí chấm](../RUBRIC.md).
+Phạm vi chỉ gồm bài thực hành Voice Agent Day 26.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Hạn nộp bài là mấy giờ theo giờ Việt Nam?
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+Hạn nộp là 23 giờ 59 phút ngày làm lab, theo giờ Việt Nam.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Ai được gia hạn khi nộp muộn và tối đa bao lâu?
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+Coach có thể gia hạn tối đa 48 giờ. Bạn cần hỏi coach để biết mình có được gia hạn hay không.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Cần gửi gì lên LMS để nộp bài?
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+Bạn gửi đường dẫn đến repo GitHub của mình trên LMS. Nếu chưa gửi link trên LMS, bạn vẫn được tính là chưa nộp.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Làm nhóm thì ai phải nộp link repo?
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+Mỗi thành viên tự gửi cùng một đường dẫn repo nhóm lên LMS. Chỉ nhóm trưởng gửi thì các bạn còn lại vẫn thiếu lượt nộp.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Một nhóm được có bao nhiêu thành viên?
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+Bạn có thể làm cá nhân hoặc lập nhóm hai đến ba người. Cả nhóm dùng chung một repo.
+
+## Ghi phân công công việc của từng thành viên ở đâu?
+
+Nếu làm nhóm, hãy điền tên thành viên và phần việc của từng người vào tệp TEAM.md ở thư mục gốc.
+
+## Đặt tên repo GitHub theo mẫu nào?
+
+Sau khi fork, hãy đổi tên repo theo mẫu `K5-<L3A/L3B>-Track3-Day26-HoTen-MSSV-VoiceAgent`. Nếu làm nhóm, thay phần họ tên và mã số sinh viên bằng tên nhóm. Viết tên không dấu, không khoảng trắng.
+
+## Video demo dài bao nhiêu phút và có cần âm thanh không?
+
+Hãy quay màn hình có tiếng trong một đến hai phút.
+
+## Video demo cần quay những tình huống nào?
+
+Hãy quay ba tình huống. Bot trả lời đúng theo tài liệu, từ chối câu ngoài phạm vi và dừng nói khi bạn ngắt lời.
+
+## Chia sẻ video Google Drive và dán link vào đâu?
+
+Tải video lên Google Drive, bật quyền xem cho bất kỳ ai có đường liên kết rồi dán link dạng https://drive.google.com/file/d/... vào report/README.md. Mở thử trong cửa sổ ẩn danh để kiểm tra quyền xem.
+
+## Khai báo sử dụng AI như ChatGPT ở đâu?
+
+Trong mục khai báo sử dụng AI của report/README.md, ghi tên công cụ và phần việc đã dùng công cụ đó. Bạn cần giải thích được phần mình nộp.
+
+## Có được dùng AI tạo số liệu độ trễ và transcript không?
+
+Bạn phải đo độ trễ và lưu hội thoại từ lần chạy thật. Không dùng AI để bịa số liệu, transcript hoặc kết quả đánh giá. Chỉ trích đoạn hội thoại đã bỏ thông tin cá nhân vào docs/EVALUATION.md.
+
+## Lưu API key ở đâu và xử lý thế nào khi lỡ commit key?
+
+Chỉ giữ khóa trong tệp .env trên máy. Nếu đã đẩy khóa lên Git, hãy thu hồi ngay tại nhà cung cấp. Xóa commit thôi chưa đủ.
+
+## Có được commit file ghi âm hoặc video vào repo không?
+
+Không đưa tệp ghi âm hay video vào Git. Hãy chia sẻ video demo qua Google Drive.
+
+## Knowledge base FAQ tối thiểu bao nhiêu mục?
+
+Tệp knowledge/faq.md cần ít nhất 15 mục. Mỗi mục mở đầu bằng hai dấu thăng và câu hỏi, phía dưới là câu trả lời dựa trên tài liệu.
+
+## Bộ câu hỏi eval cần bao nhiêu câu ngoài phạm vi?
+
+Tệp eval/questions.json cần ít nhất 15 câu, trong đó tối thiểu 3 câu ngoài phạm vi có giá trị expect là null.
+
+## Độ chính xác tra cứu retrieval accuracy phải đạt bao nhiêu phần trăm?
+
+Chạy voice-agent eval để đo khả năng tìm đúng mục tài liệu. Kết quả cần đạt ít nhất 80 phần trăm.
+
+## Tuning phải thử bao nhiêu cấu hình và câu hỏi?
+
+Hãy thử ít nhất ba cấu hình với cùng một bộ từ năm câu hỏi trở lên. Ghi bảng kết quả và lý do chọn cấu hình ở mục 4 trong ARCHITECTURE.md.
+
+## Chạy lệnh nào để kiểm tra trước khi nộp bài?
+
+Chạy ruff check . và pytest -q để kiểm tra mã nguồn, sau đó chạy voice-agent submission-check. Bạn vẫn cần tự kiểm tra tên repo, quyền xem video và việc nộp trên LMS.
+
+## Thiếu link video hoặc video không mở được bị trừ điểm thế nào?
+
+Bạn sẽ nhận 0 điểm ở mục demo end-to-end nếu thiếu đường dẫn video hoặc người chấm không mở được video.

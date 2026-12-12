@@ -71,6 +71,26 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
 
 def build_tts(cfg: AgentConfig):
     model = cfg.model_for("tts")
+    if cfg.tts_provider == "edge":
+        from pipecat.frames.frames import ErrorFrame, TTSAudioRawFrame
+        from pipecat.services.settings import TTSSettings
+        from pipecat.services.tts_service import TTSService
+
+        from .edge_chat import synthesize
+
+        class EdgeSpeech(TTSService):
+            async def run_tts(self, text, context_id):
+                try:
+                    pcm = await synthesize(text, cfg.tts_voice, cfg.tts_speed, self.sample_rate)
+                    yield TTSAudioRawFrame(pcm, self.sample_rate, 1, context_id=context_id)
+                except Exception as exc:
+                    yield ErrorFrame(error=f"Edge TTS: {type(exc).__name__}")
+
+        return EdgeSpeech(
+            push_start_frame=True,
+            push_stop_frames=True,
+            settings=TTSSettings(model=None, voice=cfg.tts_voice, language=_language(cfg.language)),
+        )
     if cfg.tts_provider == "openai":
         from pipecat.services.openai.tts import OpenAIRealtimeTTSService
 

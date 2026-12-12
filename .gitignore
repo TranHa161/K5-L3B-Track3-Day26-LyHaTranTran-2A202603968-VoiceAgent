@@ -10,6 +10,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv312/
 venv/
 .pytest_cache/
 .ruff_cache/
@@ -22,6 +23,7 @@ logs/*
 !logs/.gitkeep
 *.wav
 *.mp3
+*.mp4
 
 # Editors and operating systems
 .idea/

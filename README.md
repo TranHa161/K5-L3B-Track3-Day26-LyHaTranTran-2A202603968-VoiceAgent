@@ -248,3 +248,87 @@ và các lỗi bị trừ điểm: [`RUBRIC.md`](RUBRIC.md).
 | Bot nói "chưa có thông tin" với câu có trong tài liệu | `voice-agent ask "<câu>"` để xem điểm; hạ `KB_MIN_SCORE` hoặc thêm từ khoá vào heading |
 | Lỗi 401 / 429 | Key sai hoặc hết quota |
 | Cài `onnxruntime` lỗi | Dùng Python 3.11–3.13 |
+
+## Gõ câu hỏi và nghe Edge TTS trên Windows
+
+Chạy `voice-agent chat` sau khi cài dự án. Gõ `/exit` để thoát.
+Dùng các giá trị sau trong `.env` với key Groq riêng.
+
+```dotenv
+OPENAI_API_KEY=gsk_replace_me
+LLM_PROVIDER=openai
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+TTS_PROVIDER=edge
+TTS_MODEL=
+TTS_VOICE=vi-VN-HoaiMyNeural
+TTS_SPEED=1.0
+```
+
+Mỗi câu được tra cứu độc lập. Khi tìm thấy kết quả, ứng dụng gửi câu hỏi và
+các đoạn liên quan đến Groq, rồi gửi câu trả lời đến Microsoft để đọc.
+Transcript lưu trong `logs/`. Edge cần Internet, không cần key riêng.
+Có thể đổi giọng sang `vi-VN-NamMinhNeural`. Lệnh `run` dùng mic vẫn cần
+cấu hình STT riêng, ví dụ Deepgram với DEEPGRAM_API_KEY.
+
+## CP2 — An, trợ lý hướng dẫn nộp bài Lab Day 26
+
+An tra cứu [20 mục FAQ](knowledge/faq.md) về thời hạn, nộp trên LMS, làm nhóm,
+video demo và tiêu chí chấm. Quy định chỉ áp dụng cho lab này. An không có
+quyền xác nhận trạng thái nộp bài hay phê duyệt gia hạn. Khi tài liệu thiếu
+thông tin, An cần nói rõ để tránh hướng dẫn sai.
+
+Thử offline bằng `voice-agent ask "mình gửi gì lên LMS"` và
+`voice-agent ask "thời tiết Hà Nội"`. Câu đầu tìm đúng mục gửi link repo,
+câu sau trả về `found=false`. Tiêu đề dùng cụm “gửi gì lên LMS” giúp phân biệt
+với câu hỏi về người nộp trong nhóm. Sau khi sửa tiêu đề, `voice-agent eval`
+đạt 24/24 trên bộ kiểm tra nội bộ, gồm 4 câu ngoài phạm vi.
+
+Chế độ `chat` dùng FAQ mới. Lệnh `python -m voice_agent.synthetic` vẫn dùng
+[FAQ mẫu CP1](knowledge/cp1.md) để chạy lại năm câu thử giọng ban đầu.
+
+## CP3 — Đánh giá tra cứu offline
+
+Chạy `voice-agent eval` với [bộ 36 câu](eval/questions.json). Trên Windows,
+có thể chạy trực tiếp `.\.venv312\Scripts\voice-agent.exe eval` trong PowerShell.
+Bộ này giữ 24 câu ở CP2 và thêm 12 câu, gồm cách nói tự nhiên, cách viết
+không dấu và câu ngoài phạm vi dùng từ khóa gần với FAQ.
+
+| Nhóm | Đúng | Tỷ lệ |
+| --- | ---: | ---: |
+| Trong phạm vi, bao phủ 20 mục FAQ | 28/28 | 100% |
+| Ngoài phạm vi | 7/8 | 87,5% |
+| Tổng | 35/36 | 97,2% |
+
+Một lượt đúng khi tiêu đề đứng đầu trùng với `expect`. Với `expect: null`,
+hệ thống phải trả về danh sách rỗng. Tỷ lệ này chỉ đo tra cứu, chưa đo chất
+lượng nhận dạng giọng nói hoặc nội dung trả lời của LLM.
+
+Ở `KB_MIN_SCORE=0.2`, mục đạt điểm từ 0,2 trở lên có thể được trả về.
+Câu “Làm sao để mua thêm dung lượng Google Drive?” đạt 0,24 ở mục chia sẻ
+video nên bị nhận nhầm. Tài liệu chỉ hướng dẫn cấp quyền xem và gửi liên kết.
+Giữ nguyên ngưỡng này làm mốc CP3. Khi tăng ngưỡng, cần kiểm tra cả những câu
+đúng có điểm thấp để tránh bỏ sót câu hỏi hợp lệ.
+
+## CP4 — So sánh ngưỡng tìm kiếm
+
+Cấu hình đã chọn là `KB_MIN_SCORE=0.24`. Xem [số đo và giới hạn](ARCHITECTURE.md#4-thí-nghiệm-tuning).
+Chạy `python -m voice_agent.tuning --offline` để đối chiếu ba ngưỡng trên
+36 câu. Bỏ `--offline` để chạy thêm 15 lượt giọng tổng hợp qua Groq và Edge.
+
+## CP5 — Đánh giá bằng giọng tổng hợp
+
+Trên Windows, sau khi cấu hình Groq và Edge theo hướng dẫn
+`chat`, chạy `python -m voice_agent.voice_eval` trong môi trường dự án.
+Mỗi câu trong `eval/questions.json` được đọc nguyên văn bằng Nam Minh.
+Groq Whisper nhận dạng câu hỏi. Ứng dụng tra cứu bản nhận dạng, gửi kết quả
+cho Groq nếu có rồi tạo tệp trả lời giọng Hoài My. Lệnh này không dùng mic.
+
+Nhật ký có tiền tố `logs/transcript-cp5-`. Thư mục `logs/cp5-*` lưu tệp WAV
+và kết quả từng câu. Khi một dịch vụ gặp lỗi, đợi lần chạy kết thúc và
+chạy lại với `--retry-only` để tiếp tục các câu đã ghi nhận lỗi. Chạy lại
+không có cờ để xử lý cả các câu chưa bắt đầu. Không chạy hai tiến trình
+trên cùng một câu. Dữ liệu được dùng lại theo bộ câu hỏi, FAQ và cấu hình.
+Để đo mới hoàn toàn, đổi tên thư mục và nhật ký phiên cũ trước khi chạy.
+
+Xem [báo cáo CP5](docs/EVALUATION.md) và [thông tin nộp bài](report/README.md).

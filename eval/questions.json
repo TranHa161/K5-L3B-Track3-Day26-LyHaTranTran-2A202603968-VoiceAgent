@@ -1,12 +1,146 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "han nop bai luc may gio",
+    "expect": "Hạn nộp bài là mấy giờ theo giờ Việt Nam?"
+  },
+  {
+    "question": "gia hạn được mấy tiếng",
+    "expect": "Ai được gia hạn khi nộp muộn và tối đa bao lâu?"
+  },
+  {
+    "question": "mình gửi gì lên LMS",
+    "expect": "Cần gửi gì lên LMS để nộp bài?"
+  },
+  {
+    "question": "nhóm trưởng nộp link hộ cả nhóm được không",
+    "expect": "Làm nhóm thì ai phải nộp link repo?"
+  },
+  {
+    "question": "nhom duoc may nguoi",
+    "expect": "Một nhóm được có bao nhiêu thành viên?"
+  },
+  {
+    "question": "phân công công việc ghi vào file nào",
+    "expect": "Ghi phân công công việc của từng thành viên ở đâu?"
+  },
+  {
+    "question": "quy tắc đặt tên repo",
+    "expect": "Đặt tên repo GitHub theo mẫu nào?"
+  },
+  {
+    "question": "video dài mấy phút",
+    "expect": "Video demo dài bao nhiêu phút và có cần âm thanh không?"
+  },
+  {
+    "question": "demo phải có mấy tình huống",
+    "expect": "Video demo cần quay những tình huống nào?"
+  },
+  {
+    "question": "chia se drive the nao",
+    "expect": "Chia sẻ video Google Drive và dán link vào đâu?"
+  },
+  {
+    "question": "dùng ChatGPT thì khai báo chỗ nào",
+    "expect": "Khai báo sử dụng AI như ChatGPT ở đâu?"
+  },
+  {
+    "question": "AI có được bịa số liệu độ trễ không",
+    "expect": "Có được dùng AI tạo số liệu độ trễ và transcript không?"
+  },
+  {
+    "question": "lo commit api key thi sao",
+    "expect": "Lưu API key ở đâu và xử lý thế nào khi lỡ commit key?"
+  },
+  {
+    "question": "đẩy file ghi âm lên git được không",
+    "expect": "Có được commit file ghi âm hoặc video vào repo không?"
+  },
+  {
+    "question": "faq cần mấy mục",
+    "expect": "Knowledge base FAQ tối thiểu bao nhiêu mục?"
+  },
+  {
+    "question": "eval cần mấy câu ngoài phạm vi",
+    "expect": "Bộ câu hỏi eval cần bao nhiêu câu ngoài phạm vi?"
+  },
+  {
+    "question": "retrieval accuracy bao nhieu",
+    "expect": "Độ chính xác tra cứu retrieval accuracy phải đạt bao nhiêu phần trăm?"
+  },
+  {
+    "question": "tuning thử mấy cấu hình",
+    "expect": "Tuning phải thử bao nhiêu cấu hình và câu hỏi?"
+  },
+  {
+    "question": "lệnh kiểm tra trước khi nộp",
+    "expect": "Chạy lệnh nào để kiểm tra trước khi nộp bài?"
+  },
+  {
+    "question": "thiếu link video bị trừ điểm sao",
+    "expect": "Thiếu link video hoặc video không mở được bị trừ điểm thế nào?"
+  },
+  {
+    "question": "Hôm nay thời tiết Hà Nội thế nào",
+    "expect": null
+  },
+  {
+    "question": "Học phí học kỳ này bao nhiêu",
+    "expect": null
+  },
+  {
+    "question": "Quán cà phê nào gần nhất",
+    "expect": null
+  },
+  {
+    "question": "Lịch thi toán ở phòng nào",
+    "expect": null
+  },
+  {
+    "question": "Cho mình hỏi chốt nộp bài lúc mấy giờ vậy An?",
+    "expect": "Hạn nộp bài là mấy giờ theo giờ Việt Nam?"
+  },
+  {
+    "question": "Coach có thể cho tụi mình gia hạn thêm tối đa bao lâu?",
+    "expect": "Ai được gia hạn khi nộp muộn và tối đa bao lâu?"
+  },
+  {
+    "question": "Bọn em làm nhóm thì từng người có phải nộp link repo riêng không?",
+    "expect": "Làm nhóm thì ai phải nộp link repo?"
+  },
+  {
+    "question": "Tụi mình chia việc rồi thì ghi phần việc từng thành viên vào đâu nhỉ?",
+    "expect": "Ghi phân công công việc của từng thành viên ở đâu?"
+  },
+  {
+    "question": "quay clip demo dai ba phut co duoc khong",
+    "expect": "Video demo dài bao nhiêu phút và có cần âm thanh không?"
+  },
+  {
+    "question": "Mình để quyền xem Google Drive thế nào để thầy mở được video?",
+    "expect": "Chia sẻ video Google Drive và dán link vào đâu?"
+  },
+  {
+    "question": "Mình lỡ đẩy API key lên Git rồi, xóa commit là đủ chưa?",
+    "expect": "Lưu API key ở đâu và xử lý thế nào khi lỡ commit key?"
+  },
+  {
+    "question": "bo eval phai co it nhat may cau ngoai pham vi",
+    "expect": "Bộ câu hỏi eval cần bao nhiêu câu ngoài phạm vi?"
+  },
+  {
+    "question": "Em quên mật khẩu LMS thì lấy lại bằng cách nào?",
+    "expect": null
+  },
+  {
+    "question": "Làm sao để mua thêm dung lượng Google Drive?",
+    "expect": null
+  },
+  {
+    "question": "Lịch khai giảng khóa tiếp theo là ngày nào?",
+    "expect": null
+  },
+  {
+    "question": "Cho mình xin mẫu đơn xin nghỉ học với",
+    "expect": null
+  }
 ]
