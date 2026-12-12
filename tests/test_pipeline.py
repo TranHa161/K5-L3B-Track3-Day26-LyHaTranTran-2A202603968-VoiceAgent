@@ -91,3 +91,25 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+
+
+async def test_mic_original_question(monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from pipecat.frames.frames import LLMContextFrame
+    from pipecat.processors.aggregators.llm_context import LLMContext
+    from pipecat.processors.frame_processor import FrameDirection
+
+    from voice_agent.bot import FAQProcessor
+    from voice_agent.knowledge import KnowledgeBase
+
+    cfg = load_config({"KB_MIN_SCORE": "0.24"})
+    processor = FAQProcessor(KnowledgeBase.from_file(cfg.knowledge_path), cfg)
+    push = AsyncMock()
+    monkeypatch.setattr(processor, "push_frame", push)
+    for question in ("An ơi, mình cần nộp gì lên LMS?", "Hôm nay thời tiết Hà Nội thế nào?"):
+        context = LLMContext(messages=[{"role": "user", "content": question}])
+        frame = LLMContextFrame(context)
+        await processor.process_frame(frame, FrameDirection.DOWNSTREAM)
+    assert "repo GitHub" in push.await_args_list[1].args[0].text
+    push.assert_called_with(frame, FrameDirection.DOWNSTREAM)

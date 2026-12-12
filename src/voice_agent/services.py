@@ -25,6 +25,13 @@ def _drop_empty(**kwargs: Any) -> dict[str, Any]:
 def build_stt(cfg: AgentConfig):
     model = cfg.model_for("stt")
     if cfg.stt_provider == "openai":
+        if cfg.api_key("openai").startswith("gsk_"):
+            from pipecat.services.groq.stt import GroqSTTService
+
+            return GroqSTTService(
+                api_key=cfg.api_key("openai"),
+                settings=GroqSTTService.Settings(model=model, language=_language(cfg.language)),
+            )
         from pipecat.services.openai.stt import OpenAISTTService
 
         return OpenAISTTService(

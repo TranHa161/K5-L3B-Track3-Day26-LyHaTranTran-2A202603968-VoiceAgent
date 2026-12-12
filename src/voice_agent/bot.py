@@ -15,7 +15,14 @@ import uuid
 
 from loguru import logger
 from pipecat.adapters.llm.schemas.tools_schema import ToolsSchema
-from pipecat.frames.frames import LLMRunFrame, TTSSpeakFrame
+from pipecat.frames.frames import (
+    LLMContextFrame,
+    LLMFullResponseEndFrame,
+    LLMFullResponseStartFrame,
+    LLMRunFrame,
+    LLMTextFrame,
+    TTSSpeakFrame,
+)
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.worker import PipelineParams, PipelineWorker
 from pipecat.processors.aggregators.llm_context import LLMContext
@@ -23,6 +30,7 @@ from pipecat.processors.aggregators.llm_response_universal import (
     LLMContextAggregatorPair,
     LLMUserAggregatorParams,
 )
+from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
 from pipecat.runner.types import RunnerArguments
 from pipecat.runner.utils import create_transport
 from pipecat.transports.base_transport import BaseTransport, TransportParams
@@ -33,8 +41,33 @@ from .config import AgentConfig, load_config
 from .knowledge import KnowledgeBase
 from .prompts import build_system_prompt
 from .services import build_llm, build_stt, build_tts, build_vad
-from .tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
+from .tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler, search_knowledge
 from .transcript import TranscriptLogger
+
+
+class FAQProcessor(FrameProcessor):
+    """Try the original transcript before letting the LLM rephrase the question."""
+
+    def __init__(self, kb, cfg):
+        super().__init__()
+        self.kb = kb
+        self.cfg = cfg
+
+    async def process_frame(self, frame, direction):
+        await super().process_frame(frame, direction)
+        if direction == FrameDirection.DOWNSTREAM and isinstance(frame, LLMContextFrame):
+            messages = frame.context.get_messages()
+            last = messages[-1] if messages else {}
+            if isinstance(last, dict) and last.get("role") == "user":
+                query = last.get("content")
+                if isinstance(query, str):
+                    result = search_knowledge(self.kb, self.cfg, query)
+                    if result["found"]:
+                        await self.push_frame(LLMFullResponseStartFrame())
+                        await self.push_frame(LLMTextFrame(result["results"][0]["answer"]))
+                        await self.push_frame(LLMFullResponseEndFrame())
+                        return
+        await self.push_frame(frame, direction)
 
 
 async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: AgentConfig):
@@ -63,6 +96,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
             transport.input(),
             stt,
             user_aggregator,
+            FAQProcessor(kb, cfg),
             llm,
             tts,
             transport.output(),

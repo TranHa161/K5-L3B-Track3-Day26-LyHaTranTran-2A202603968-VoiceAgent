@@ -104,3 +104,13 @@ vào sau 2,3 giây. Silero VAD chạy trên tín hiệu câu mới ở 16 kHz th
 32 ms. Sau 704 ms kể từ đầu tệp chen ngang, trạng thái chuyển thành
 `SPEAKING`, trình dựng cắt lời đáp cũ và phát tiếp câu mới. Đây là phép thử
 VAD trên bản phát lại, chưa kiểm chứng ngắt lời trực tiếp trên WebRTC.
+
+## 6. Thử mic trực tiếp qua WebRTC
+
+Sau khi sửa cách tra cứu, phiên 9662a3a6 trả lời đúng câu nộp bài trên LMS
+bằng link repo GitHub và từ chối câu thời tiết Hà Nội. Khi người dùng chuyển
+từ câu hỏi video sang số thành viên, bot trả lời gộp hai ý. Nhật ký phiên này
+không xác nhận bot dừng giữa câu.
+
+Phiên dd50e3e9 ghi nhận interrupted=true sau câu “Hãy quay ba tình huống.”
+Các quan sát từ mic được ghi riêng, không tính vào 36 câu tổng hợp ở trên.

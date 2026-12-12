@@ -130,8 +130,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     try:
         cfg = load_config()
         cfg.validate()
-        if cfg.stt_provider == "openai" and cfg.api_key("openai").startswith("gsk_"):
-            print("Groq key không dùng được với OpenAI STT. Hãy chạy voice-agent chat.")
+        if (
+            cfg.stt_provider == "openai"
+            and cfg.api_key("openai").startswith("gsk_")
+            and not cfg.model_for("stt").startswith("whisper-large-v3")
+        ):
+            print("Groq cần STT_MODEL=whisper-large-v3-turbo trong .env")
             return 1
     except ConfigError as exc:
         print(f"✗ {exc}\nSửa .env rồi chạy lại (kiểm tra bằng: voice-agent check).")

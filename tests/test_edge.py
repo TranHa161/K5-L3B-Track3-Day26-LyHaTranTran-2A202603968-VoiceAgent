@@ -60,3 +60,10 @@ async def test_retry_before_playback(monkeypatch):
     monkeypatch.setattr(edge_chat.asyncio, "sleep", AsyncMock())
     assert await edge_chat.synthesize("test", "voice", 1, 24000) == b"pcm"
     assert render.await_count == 2
+
+
+def test_groq_mic():
+    from voice_agent.services import build_stt
+
+    cfg = load_config({"OPENAI_API_KEY": "gsk_fake", "STT_MODEL": "whisper-large-v3-turbo"})
+    assert type(build_stt(cfg)).__name__ == "GroqSTTService"

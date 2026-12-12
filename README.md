@@ -269,7 +269,8 @@ Mỗi câu được tra cứu độc lập. Khi tìm thấy kết quả, ứng d
 các đoạn liên quan đến Groq, rồi gửi câu trả lời đến Microsoft để đọc.
 Transcript lưu trong `logs/`. Edge cần Internet, không cần key riêng.
 Có thể đổi giọng sang `vi-VN-NamMinhNeural`. Lệnh `run` dùng mic vẫn cần
-cấu hình STT riêng, ví dụ Deepgram với DEEPGRAM_API_KEY.
+cấu hình STT. Với khóa Groq (gsk_) trong OPENAI_API_KEY, dùng
+`STT_PROVIDER=openai` và `STT_MODEL=whisper-large-v3-turbo` để chạy Groq Whisper.
 
 ## CP2 — An, trợ lý hướng dẫn nộp bài Lab Day 26
 

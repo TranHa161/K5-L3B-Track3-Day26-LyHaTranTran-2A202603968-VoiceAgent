@@ -10,9 +10,11 @@ An giúp học viên tra cứu hạn nộp, quy định làm nhóm, video demo v
   câu trả lời. Windows phát toàn bộ WAV sau khi tổng hợp xong.
 - Trong CP4, thay bàn phím bằng WAV tổng hợp và Whisper. Mã đo dừng ở gói
   âm thanh đầu tiên do Edge trả về. Không mở mic hay phát loa.
-- Chế độ `run` dùng WebRTC, Silero VAD và STT. LLM gọi công cụ tra cứu
-  rồi trả lời qua TTS và WebRTC. Đường này chưa được thử với mic và cần
-  cấu hình STT riêng. Key Groq không dùng được cho OpenAI STT.
+- Chế độ `run` dùng WebRTC, Silero VAD và Groq Whisper. Bot tra nguyên
+  câu nhận dạng và đọc đáp án FAQ có điểm cao nhất nếu đạt ngưỡng.
+  Khi không có kết quả, LLM có thể gọi công cụ tra cứu với cách diễn đạt khác.
+  Phiên mic ngày 12/12 đã nhận đúng câu hỏi về LMS nhưng truy vấn rút gọn
+  không tìm thấy đáp án. Cách tra nguyên câu đã qua kiểm thử ở mức văn bản.
 
 ## 2. Cấu hình chốt
 
@@ -93,7 +95,7 @@ này giữ nguyên VAD và không dùng kết quả TTFB để chọn thời gia
 | --- | --- |
 | Ngoài tài liệu | Từ chối khi không có kết quả. Đã kiểm tra 8 câu chữ ngoài phạm vi. |
 | STT nhận sai | CP1 ghi nhận lỗi tên tiếng Anh. Chế độ mic có hướng dẫn hỏi lại, đường tự động vẫn dùng nguyên văn bản nhận được. |
-| Người dùng chen ngang | Chế độ mic cho phép ngắt lời. Trong CP5, Silero phát hiện giọng chen ngang trên tệp phát lại sau 704 ms kể từ đầu tệp. Chưa thử mic thật. |
+| Người dùng chen ngang | Chế độ mic cho phép ngắt lời. Trong CP5, Silero phát hiện giọng chen ngang trên tệp phát lại sau 704 ms kể từ đầu tệp. Phiên mic dd50e3e9 ghi nhận ngắt lời, xem docs/EVALUATION.md. |
 | Lỗi dịch vụ | Chat đọc mục đầu nếu Groq lỗi. CP4 ghi lỗi thay vì dùng câu dự phòng, cho phép tối đa ba lần gọi Edge. Chưa thử riêng mã 401 và 429. |
 | Im lặng | Chat bỏ qua dòng trắng. Chưa đo phản ứng khi mic im lặng lâu. |
 
